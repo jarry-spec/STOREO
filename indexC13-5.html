@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon M Njoroge Bookstore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #4b2e83;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        header img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        header h1 {
+            margin-top: 15px;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation Bar Styles */
+        nav {
+            background: #222;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Desktop Links */
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffd700;
+        }
+
+        /* Hamburger Toggle Button */
+        .hamburger-btn {
+            display: none;
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            font-size: 1.5rem;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 auto;
+        }
+
+        .hamburger-btn:hover {
+            background: #333;
+        }
+
+        /* Main Content Styling */
+        .page-section {
+            display: none;
+            flex: 1;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .hero img {
+            width: 80%;
+            max-width: 700px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .hero h2 {
+            margin: 20px;
+            color: #4b2e83;
+        }
+
+        .hero p {
+            margin-bottom: 20px;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            background: #4b2e83;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #3b2368;
+        }
+
+        .btn-buy {
+            background: #28a745;
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        .btn-buy:hover {
+            background: #218838;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 900px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .card-sm {
+            max-width: 450px;
+        }
+
+        .card h2 {
+            color: #4b2e83;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .card ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            background: #f9f9f9;
+            margin: 10px 0;
+            padding: 12px 20px;
+            border-left: 4px solid #4b2e83;
+            border-radius: 4px;
+            font-size: 1.05rem;
+            color: #333;
+        }
+
+        /* Books Grid & Price Styling */
+        .books-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .book {
+            background: #fafafa;
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            width: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .book img {
+            width: 150px;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            object-fit: cover;
+        }
+
+        .book h3 {
+            color: #4b2e83;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .book p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #28a745;
+            margin: 8px 0;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .gallery-grid img {
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Blog Article */
+        article {
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-left: 4px solid #4b2e83;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+
+        article h3 {
+            color: #4b2e83;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        article p {
+            margin-bottom: 0;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Modal / Checkout Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .modal-close:hover {
+            color: #000;
+        }
+
+        .order-summary {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+
+        /* Mobile Breakpoint (< 768px) */
+        @media (max-width: 768px) {
+            .hamburger-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 15px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 10px;
+                border-bottom: 1px solid #333;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="images/logo.png" alt="Simon M Njoroge Bookstore Logo">
+    <h1>SIMON M NJOROGE BOOKSTORE</h1>
+</header>
+
+<nav>
+    <button class="hamburger-btn" id="hamburger-toggle" onclick="toggleMenu()" aria-label="Toggle Navigation Menu">
+        &#9776; Menu
+    </button>
+    <div class="nav-links" id="nav-links">
+        <a onclick="showSection('home')" id="nav-home" class="active">Home</a>
+        <a onclick="showSection('about')" id="nav-about">About</a>
+        <a onclick="showSection('books')" id="nav-books">Books</a>
+        <a onclick="showSection('categories')" id="nav-categories">Categories</a>
+        <a onclick="showSection('authors')" id="nav-authors">Authors</a>
+        <a onclick="showSection('services')" id="nav-services">Services</a>
+        <a onclick="showSection('gallery')" id="nav-gallery">Gallery</a>
+        <a onclick="showSection('blog')" id="nav-blog">Blog</a>
+        <a onclick="showSection('contact')" id="nav-contact">Contact</a>
+        <a onclick="showSection('login')" id="nav-login">Login</a>
+    </div>
+</nav>
+
+<!-- Home Section -->
+<main id="home" class="page-section active">
+    <section class="hero">
+        <img src="images/bookstore.jpg" alt="Bookstore Image">
+        <h2>Welcome to Simon M Njoroge Bookstore</h2>
+        <p>Your trusted destination for educational books, novels, business books, and inspiring literature.</p>
+        <button onclick="showSection('books')" class="btn">Explore Books</button>
+    </section>
+</main>
+
+<!-- About Section -->
+<main id="about" class="page-section">
+    <section class="card">
+        <h2>About Our Bookstore</h2>
+        <p>Simon M Njoroge Bookstore is a modern bookstore dedicated to providing quality books for students, professionals, and all lovers of knowledge.</p>
+        <p>We offer educational materials, novels, technology books, business guides, and inspirational literature.</p>
+    </section>
+</main>
+
+<!-- Books Section -->
+<main id="books" class="page-section">
+    <section class="card">
+        <h2>Available Books</h2>
+        <div class="books-grid">
+            <div class="book">
+                <img src="images/book1.jpg" alt="Business Success">
+                <h3>Business Success</h3>
+                <p>A guide to entrepreneurship and leadership.</p>
+                <div class="price">$19.99</div>
+                <button class="btn btn-buy" onclick="openCheckout('Business Success', 19.99)">Buy Now</button>
+            </div>
+            <div class="book">
+                <img src="images/book2.jpg" alt="Learning Today">
+                <h3>Learning Today</h3>
+                <p>Educational resources for students.</p>
+                <div class="price">$14.99</div>
+                <button class="btn btn-buy" onclick="openCheckout('Learning Today', 14.99)">Buy Now</button>
+            </div>
+            <div class="book">
+                <img src="images/book3.jpg" alt="Great Novels">
+                <h3>Great Novels</h3>
+                <p>Collection of inspiring stories.</p>
+                <div class="price">$12.50</div>
+                <button class="btn btn-buy" onclick="openCheckout('Great Novels', 12.50)">Buy Now</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Categories Section -->
+<main id="categories" class="page-section">
+    <section class="card">
+        <h2>Our Categories</h2>
+        <ul>
+            <li>Education Books</li>
+            <li>Business Books</li>
+            <li>Technology Books</li>
+            <li>Novels</li>
+            <li>Children Books</li>
+            <li>Motivational Books</li>
+        </ul>
+    </section>
+</main>
+
+<!-- Authors Section -->
+<main id="authors" class="page-section">
+    <section class="card">
+        <h2>Featured Authors</h2>
+        <p>We support talented writers and provide readers with books from local and international authors.</p>
+        <ul>
+            <li>Simon M Njoroge</li>
+            <li>Educational Writers</li>
+            <li>Business Experts</li>
+            <li>Novel Writers</li>
+        </ul>
+    </section>
+</main>
+
+<!-- Services Section -->
+<main id="services" class="page-section">
+    <section class="card">
+        <h2>Our Services</h2>
+        <ul>
+            <li>Book Sales</li>
+            <li>Book Ordering</li>
+            <li>Educational Material Supply</li>
+            <li>Online Book Requests</li>
+            <li>Author Support</li>
+            <li>Book Recommendations</li>
+        </ul>
+    </section>
+</main>
+
+<!-- Gallery Section -->
+<main id="gallery" class="page-section">
+    <section class="card">
+        <h2>Our Collection</h2>
+        <div class="gallery-grid">
+            <img src="images/book1.jpg" alt="Book 1" width="200">
+            <img src="images/book2.jpg" alt="Book 2" width="200">
+            <img src="images/book3.jpg" alt="Book 3" width="200">
+            <img src="images/bookstore.jpg" alt="Bookstore" width="300">
+        </div>
+    </section>
+</main>
+
+<!-- Blog Section -->
+<main id="blog" class="page-section">
+    <section class="card">
+        <h2>Latest Articles</h2>
+        <article>
+            <h3>Why Reading Matters</h3>
+            <p>Reading improves knowledge, creativity, and personal growth. Books are powerful tools for learning and success.</p>
+        </article>
+        <article>
+            <h3>Choosing The Right Book</h3>
+            <p>Select books based on your interests, goals, and learning needs.</p>
+        </article>
+    </section>
+</main>
+
+<!-- Contact Section (Integrated with Formspree) -->
+<main id="contact" class="page-section">
+    <section class="card">
+        <h2>Get In Touch</h2>
+        <form action="https://formspree.io/f/mwlekvdb" method="POST">
+            <!-- Formspree Subject -->
+            <input type="hidden" name="_subject" value="New Contact Form Inquiry">
+            
+            <div class="form-group">
+                <label for="contact-name">Your Name</label>
+                <input type="text" id="contact-name" name="name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label for="contact-email">Your Email</label>
+                <input type="email" id="contact-email" name="email" required placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+                <label for="contact-message">Your Message</label>
+                <textarea id="contact-message" name="message" required placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </section>
+</main>
+
+<!-- Login Section -->
+<main id="login" class="page-section">
+    <section class="card card-sm">
+        <h2>Customer Login</h2>
+        <form onsubmit="event.preventDefault(); alert('Login submitted!');">
+            <div class="form-group">
+                <label for="login-username">Username</label>
+                <input type="text" id="login-username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" name="password" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+    </section>
+</main>
+
+<!-- Modal Checkout Overlay (Connected to Formspree) -->
+<div class="modal-overlay" id="checkout-modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeCheckout()">&times;</span>
+        <h2 style="color: #4b2e83; margin-bottom: 15px;">Complete Your Order</h2>
+        
+        <div class="order-summary">
+            <p><strong>Item:</strong> <span id="modal-book-title"></span></p>
+            <p><strong>Total Price:</strong> <span id="modal-book-price" style="color: #28a745; font-weight: bold;"></span></p>
+        </div>
+
+        <form action="https://formspree.io/f/mwlekvdb" method="POST">
+            <!-- Hidden fields for selected item details -->
+            <input type="hidden" name="_subject" value="New Book Order Received">
+            <input type="hidden" id="hidden-book-title" name="Book Purchased">
+            <input type="hidden" id="hidden-book-price" name="Price">
+
+            <div class="form-group">
+                <label for="customer-name">Full Name</label>
+                <input type="text" id="customer-name" name="Customer Name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label for="customer-email">Email Address</label>
+                <input type="email" id="customer-email" name="Customer Email" required placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+                <label for="payment-method">Payment Option</label>
+                <select id="payment-method" name="Payment Method">
+                    <option value="Credit / Debit Card">Credit / Debit Card</option>
+                    <option value="PayPal">PayPal</option>
+                    <option value="Cash / Order Request">Cash / Order Request</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-buy">Confirm Purchase</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 SIMON M NJOROGE ALL RIGHTS RESERVED</p>
+</footer>
+
+<script>
+    function showSection(sectionId) {
+        // Hide all sections
+        const sections = document.querySelectorAll('.page-section');
+        sections.forEach(section => section.classList.remove('active'));
+
+        // Reset all navigation link highlights
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => link.classList.remove('active'));
+
+        // Activate target section
+        const activeSection = document.getElementById(sectionId);
+        if (activeSection) {
+            activeSection.classList.add('active');
+        }
+
+        // Highlight active link
+        const activeLink = document.getElementById(`nav-${sectionId}`);
+        if (activeLink) {
+            activeLink.classList.add('active');
+        }
+
+        // Close mobile dropdown menu automatically when a link is tapped
+        const navContainer = document.getElementById('nav-links');
+        if (navContainer.classList.contains('open')) {
+            navContainer.classList.remove('open');
+        }
+
+        window.scrollTo(0, 0);
+    }
+
+    function toggleMenu() {
+        const navContainer = document.getElementById('nav-links');
+        navContainer.classList.toggle('open');
+    }
+
+    /* Checkout Modal Handlers */
+    function openCheckout(title, price) {
+        document.getElementById('modal-book-title').textContent = title;
+        document.getElementById('modal-book-price').textContent = `$${price.toFixed(2)}`;
+        
+        // Pass item details to hidden inputs for Formspree delivery
+        document.getElementById('hidden-book-title').value = title;
+        document.getElementById('hidden-book-price').value = `$${price.toFixed(2)}`;
+        
+        document.getElementById('checkout-modal').classList.add('active');
+    }
+
+    function closeCheckout() {
+        document.getElementById('checkout-modal').classList.remove('active');
+    }
+</script>
+
+</body>
+</html>
